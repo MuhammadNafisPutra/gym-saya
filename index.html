@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: dark)" />
+    <meta name="apple-mobile-web-app-title" content="Gym" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" type="image/png" href="/gym-saya/ikon-192.png" />
+    <link rel="apple-touch-icon" href="/gym-saya/ikon-180.png" />
+    <title>Gym Saya</title>
+    <script>
+      // Versi baru bisa aktif sebelum kode utama dimuat, jadi dicatat dari sini. Lihat src/pembaruan.ts.
+      if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+        var gagal = false;
+        navigator.serviceWorker.addEventListener('controllerchange', function () {
+          window.versiBerganti = true;
+          if (gagal) location.reload();
+        });
+        // Berkas versi lama bisa terhapus sebelum sempat dimuat. Dimuat ulang satu kali supaya layarnya tidak kosong.
+        addEventListener('error', function (e) {
+          if (!e.target || e.target.tagName !== 'SCRIPT') return;
+          gagal = true;
+          if (!window.versiBerganti && sessionStorage.getItem('gagal-muat')) return;
+          sessionStorage.setItem('gagal-muat', '1');
+          location.reload();
+        }, true);
+      }
+    </script>
+    <script type="module" crossorigin src="/gym-saya/assets/index-BumrlxqO.js"></script>
+    <link rel="modulepreload" crossorigin href="/gym-saya/assets/inti-CMp0zTcK.js">
+    <link rel="stylesheet" crossorigin href="/gym-saya/assets/index-CODRwVUd.css">
+  <link rel="manifest" href="/gym-saya/manifest.webmanifest"></head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>

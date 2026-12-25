@@ -1,0 +1,1 @@
+export{t as LembarMakanan}from"./LembarMakanan-IpmUAdhu.js";
